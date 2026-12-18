@@ -1,0 +1,27 @@
+{
+  "name": "innovateyourtest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "InnovateYourTest: practice tests and school ERP (Node + Express + MongoDB + React). One app, one start command.",
+  "main": "server.js",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "build": "node scripts/build.cjs",
+    "build:force": "FORCE_BUILD=1 node scripts/build.cjs",
+    "dev": "node --watch server/src/index.js",
+    "check": "node server/scripts/checkEnv.js",
+    "seed:admin": "node server/scripts/seedAdmin.js",
+    "seed:library": "node server/scripts/seedLibrary.js",
+    "import": "node server/scripts/importInstitutions.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.5.0",
+    "nodemailer": "^6.9.14"
+  }
+}

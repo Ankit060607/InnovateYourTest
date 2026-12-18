@@ -1,0 +1,39 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+@layer base { h1, h2, h3 { @apply font-display tracking-tight; } :focus-visible { @apply outline outline-2 outline-offset-2 outline-brand; } }
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-dark { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-3.5 py-2 text-sm font-medium text-ink transition hover:bg-slate-50 disabled:opacity-50; }
+  .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink placeholder:text-slate-400 transition focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-slate-100; }
+  .card { @apply rounded-xl border border-line bg-white p-5; }
+  .label { @apply mb-1 block text-sm font-medium text-slate-700; }
+}
+.grid-paper { background-color: #fff; background-image: linear-gradient(#e8ecf6 1px, transparent 1px), linear-gradient(90deg, #e8ecf6 1px, transparent 1px); background-size: 32px 32px; }
+.mesh { background: radial-gradient(60% 50% at 15% 10%, rgba(79,70,229,.16), transparent 60%), radial-gradient(50% 45% at 90% 0%, rgba(14,159,142,.16), transparent 60%), radial-gradient(45% 40% at 70% 90%, rgba(255,210,63,.18), transparent 60%), #fff; }
+.hl { background: linear-gradient(transparent 62%, #ffd23f 62%, #ffd23f 92%, transparent 92%); }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.float { animation: float 6s ease-in-out infinite; }
+html { scroll-behavior: smooth; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .45s ease both; }
+@media (prefers-reduced-motion: reduce) { .rise, .float { animation: none; } html { scroll-behavior: auto; } * { transition: none !important; } }
+@media print {
+  aside, header, .no-print { display: none !important; }
+  body { background: #fff !important; }
+  main { overflow: visible !important; }
+  .print-page { break-inside: avoid; page-break-after: always; border: 1px solid #000 !important; }
+  @page { margin: 12mm; }
+}
+
+/* Landing: exercise-notebook look */
+.ruled { background-color: #fbfcff; background-image: linear-gradient(#dfe7f6 1px, transparent 1px); background-size: 100% 36px; background-position: 0 8px; }
+.margin-line { position: relative; }
+.margin-line::before { content: ''; position: absolute; inset: 0 auto 0 clamp(14px, 5vw, 72px); width: 2px; background: #f08a8d; opacity: .7; pointer-events: none; }
+.pen { font-family: Kalam, 'Bricolage Grotesque', cursive; }
+@keyframes tick { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+.tick path { stroke-dasharray: 40; animation: tick .5s ease both; }
+@media (prefers-reduced-motion: reduce) { .tick path { animation: none; } }
+
+/* Papers and books viewer: nothing of it can be printed */
+@media print { .secure-view { display: none !important; } }
+.secure-view canvas { -webkit-user-drag: none; pointer-events: none; }
